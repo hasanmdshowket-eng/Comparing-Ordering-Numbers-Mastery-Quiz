@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-TH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Final Quiz – Lesson 1.2 | 40 MCQs</title>
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --navy-light: #253D5B;
+            --gold: #B8973E;
+            --cream: #FDF8F0;
+            --white: #FFFFFF;
+            --soft-gray: #F5F1EB;
+            --border: #D5C9B5;
+            --accent-green: #5A8F6A;
+            --accent-red: #C1554B;
+            --shadow: 0 6px 24px rgba(27, 42, 74, 0.08);
+            --shadow-lg: 0 14px 44px rgba(27, 42, 74, 0.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Times New Roman', 'Baskerville', 'Georgia', 'TH Sarabun New', 'Angsana New', serif;
+            background: linear-gradient(175deg, #FDF8F0 0%, #F7EFE2 30%, #EDE3D3 100%);
+            color: #2C2416; line-height: 1.7; min-height: 100vh; padding: 0; font-size: 17px;
+        }
+        .top-ribbon {
+            background: linear-gradient(135deg, #1B2A4A 0%, #253D5B 50%, #1B2A4A 100%);
+            color: #FDF8F0; text-align: center; padding: 11px 22px; font-size: 0.88rem;
+            letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 3px solid #B8973E; font-weight: 700;
+        }
+        .top-ribbon span { color: #E8CF8C; }
+        .main-container { max-width: 980px; margin: 0 auto; padding: 20px 24px 40px; }
+        .hero-card {
+            background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+            padding: 26px 30px 20px; margin-bottom: 24px; border-left: 7px solid #B8973E; position: relative;
+        }
+        .hero-card::after {
+            content: ''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px;
+            background: radial-gradient(circle, rgba(184,151,62,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none;
+        }
+        .badge { display: inline-block; background: #F0E8D5; color: #6B4F1D; padding: 4px 13px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+        .hero-card h1 { font-size: 2rem; color: #1B2A4A; margin: 4px 0 2px; position: relative; z-index: 1; }
+        .hero-card .sub { font-size: 1.1rem; color: #5A4A2F; position: relative; z-index: 1; }
+        .control-bar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: var(--white);
+            border-radius: 60px; padding: 10px 22px; box-shadow: var(--shadow); margin-bottom: 20px;
+        }
+        .name-input { display: flex; align-items: center; gap: 8px; flex:1 1 200px; }
+        .name-input label { font-weight: 700; color:#1B2A4A; white-space: nowrap; }
+        .name-input input { padding:9px 15px; border-radius:25px; border:2px solid #D5C9B5; font-family:'Times New Roman',serif; font-size:0.9rem; width:100%; background:#FDFAF5; transition:var(--transition); }
+        .name-input input:focus { outline:none; border-color:#B8973E; box-shadow:0 0 0 4px rgba(184,151,62,0.08); }
+        .timer-box {
+            display: flex; align-items: center; gap:10px; background:#1B2A4A; color:#FDF8F0; padding:10px 20px;
+            border-radius:30px; font-weight:700; font-size:1.4rem; letter-spacing:1px; font-family:'Times New Roman', 'Courier New', monospace;
+        }
+        .timer-box.warning { background:#C1554B; animation: pulse 0.7s infinite; }
+        @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(193,85,75,0.5); } 50%{ box-shadow:0 0 0 20px rgba(193,85,75,0); } }
+        .btn {
+            display: inline-block; padding: 11px 26px; border-radius: 30px; font-family:'Times New Roman',serif;
+            font-size:0.95rem; font-weight:700; letter-spacing:0.4px; cursor:pointer; border:none; transition:var(--transition);
+        }
+        .btn-primary { background:#1B2A4A; color:#FDF8F0; box-shadow:0 4px 14px rgba(27,42,74,0.3); }
+        .btn-primary:hover { background:#253D5B; transform:translateY(-2px); }
+        .btn-gold { background:#B8973E; color:#FDF8F0; box-shadow:0 4px 14px rgba(184,151,62,0.3); }
+        .btn-gold:hover { background:#C9A84E; }
+        .btn-outline { background:transparent; border:2px solid #1B2A4A; color:#1B2A4A; }
+        .btn-outline:hover { background:#1B2A4A; color:#FDF8F0; }
+        .btn:disabled { opacity:0.5; pointer-events:none; }
+        .quiz-section { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-lg); padding:24px 28px; margin-bottom:24px; border-top:5px solid #C1554B; }
+        .quiz-section h2 { color:#1B2A4A; font-size:1.4rem; margin-bottom:8px; }
+        .quiz-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+        .quiz-question { background:#FFFDF7; border-radius:var(--radius-sm); padding:15px 18px; border:1px solid #E9E2D4; transition:var(--transition); }
+        .quiz-question:hover { border-color:#B8973E; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+        .q-num { display:inline-block; background:#1B2A4A; color:#FDF8F0; width:28px; height:28px; border-radius:50%; text-align:center; line-height:28px; font-weight:700; font-size:0.85rem; margin-right:6px; }
+        .q-text { font-weight:600; font-size:1rem; color:#2C2416; display:inline; }
+        .q-thai { color:#5A4A2F; font-size:0.9rem; }
+        .options-row { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px 16px; }
+        .options-row label { cursor:pointer; padding:7px 14px; background:#F5F1EB; border-radius:20px; font-size:0.9rem; transition:var(--transition); border:2px solid transparent; display:inline-flex; align-items:center; gap:5px; }
+        .options-row label:hover { background:#E9E2D4; border-color:#B8973E; }
+        .options-row input[type="radio"] { accent-color:#1B2A4A; width:15px; height:15px; cursor:pointer; }
+        .results-panel { background:#FFFDF7; border-radius:var(--radius); padding:24px 28px; border:2px solid #B8973E; margin-top:20px; display:none; }
+        .results-panel.show { display:block; animation: fadeUp 0.4s ease; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+        .score-big { font-size:3rem; font-weight:700; color:#1B2A4A; text-align:center; }
+        .analysis-table { width:100%; border-collapse:collapse; margin:16px 0; font-size:0.9rem; }
+        .analysis-table th { background:#1B2A4A; color:#fff; padding:8px; border:1px solid #1B2A4A; }
+        .analysis-table td { padding:8px; border:1px solid #D5C9B5; }
+        .strength { color:#3D6B45; font-weight:700; }
+        .weakness { color:#C1554B; font-weight:700; }
+        .improve { color:#B8973E; font-weight:700; }
+    </style>
+</head>
+<body>
+<div class="top-ribbon">📝 Final Quiz · 40 MCQs &nbsp;|&nbsp; Lesson 1.2 Comparing & Ordering &nbsp;|&nbsp; <span>Grade 5 · MA 1.1</span></div>
+<div class="main-container">
+    <div class="hero-card">
+        <span class="badge">🧠 Bloom's Taxonomy · K-S-A · 21st Century Skills</span>
+        <h1>Comparing & Ordering Numbers – Mastery Quiz</h1>
+        <p class="sub">40 Questions · 25 Minutes · Bilingual EN/TH</p>
+    </div>
+
+    <div class="control-bar">
+        <div class="name-input">
+            <label>👤 Student:</label>
+            <input type="text" id="studentName" placeholder="Your name / ชื่อ">
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:700;color:#1B2A4A;">⏱️</span>
+            <span class="timer-box" id="timerDisplay">25:00</span>
+            <button class="btn btn-primary" id="startBtn" onclick="startQuiz()">▶ Start Quiz</button>
+        </div>
+    </div>
+
+    <div class="quiz-section" id="quizSection" style="display:none;">
+        <h2>📝 Answer all 40 questions</h2>
+        <div class="quiz-grid" id="questionsContainer"></div>
+        <div style="text-align:center; margin-top:22px;">
+            <button class="btn btn-gold" id="submitBtn" onclick="submitQuiz()">✅ Submit Quiz / ส่งคำตอบ</button>
+        </div>
+    </div>
+
+    <div class="results-panel" id="resultsPanel">
+        <h3 style="text-align:center;">📊 Grading Report</h3>
+        <div class="score-big" id="scoreDisplay">0/40</div>
+        <div style="text-align:center; font-size:1.2rem;" id="percentDisplay">0%</div>
+        <div id="strengthWeaknessArea" style="margin:16px 0;"></div>
+        <div style="text-align:center; margin-top:18px;">
+            <button class="btn btn-gold" onclick="downloadReport()">📥 Download Word Report (.doc)</button>
+            <button class="btn btn-outline" onclick="resetQuiz()" style="margin-left:10px;">🔄 Retake</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ── Quiz Questions Array (40 items) ──
+    const quizData = [
+        {id:1, en:"What does '>' mean?", th:"'>' หมายถึงอะไร?", opts:["Less than","Greater than","Equal to","Not equal"], ans:1, bloom:"Remember", skill:"Knowledge"},
+        {id:2, en:"What does '<' mean?", th:"'<' หมายถึงอะไร?", opts:["Greater than","Less than","Equal to","Plus"], ans:1, bloom:"Remember", skill:"Knowledge"},
+        {id:3, en:"Which is greater?", th:"ตัวไหนใหญ่กว่า?", opts:["456","465","446","454"], ans:1, bloom:"Understand", skill:"Knowledge"},
+        {id:4, en:"Compare: 8,521 ___ 8,512", th:"", opts:[">","<","=","None"], ans:0, bloom:"Apply", skill:"Skill"},
+        {id:5, en:"Order ascending: 5, 2, 9, 1", th:"", opts:["1,2,5,9","9,5,2,1","2,1,5,9","1,9,5,2"], ans:0, bloom:"Apply", skill:"Skill"},
+        {id:6, en:"Order descending: 3, 7, 4, 1", th:"", opts:["1,3,4,7","7,4,3,1","7,3,4,1","1,4,3,7"], ans:1, bloom:"Apply", skill:"Skill"},
+        {id:7, en:"On a number line, larger numbers lie to the…", th:"", opts:["Left","Right","Middle","Below"], ans:1, bloom:"Understand", skill:"Knowledge"},
+        {id:8, en:"Which has the MOST digits?", th:"ตัวไหนมีหลักมากที่สุด?", opts:["9,999","10,000","999","99"], ans:1, bloom:"Analyze", skill:"Skill"},
+        {id:9, en:"Smallest 6-digit number?", th:"จำนวน 6 หลักที่น้อยที่สุด?", opts:["999,999","100,000","999,000","1,000,000"], ans:1, bloom:"Remember", skill:"Knowledge"},
+        {id:10, en:"Largest 5-digit number?", th:"จำนวน 5 หลักที่มากที่สุด?", opts:["10,000","99,999","99,990","99,099"], ans:1, bloom:"Remember", skill:"Knowledge"},
+        {id:11, en:"Compare 524,318 and 524,381. Which is true?", th:"", opts:["524,318 > 524,381","524,318 = 524,381","524,318 < 524,381","Cannot compare"], ans:2, bloom:"Analyze", skill:"Skill"},
+        {id:12, en:"Mary has ฿1,250. Tom has ฿1,205. Who has more?", th:"ใครมีเงินมากกว่า?", opts:["Mary","Tom","Same","Cannot tell"], ans:0, bloom:"Apply", skill:"Attitude/Real-Life"},
+        {id:13, en:"What is the value of digit 7 in 478,200?", th:"", opts:["7","70","70,000","7,000"], ans:2, bloom:"Understand", skill:"Knowledge"},
+        {id:14, en:"Which number lies between 450 and 460?", th:"", opts:["440","455","465","475"], ans:1, bloom:"Apply", skill:"Skill"},
+        {id:15, en:"Read aloud: 1,234,567", th:"", opts:["One thousand two hundred thirty-four","One million two hundred thirty-four thousand five hundred sixty-seven","Twelve thousand","One hundred thousand"], ans:1, bloom:"Understand", skill:"Knowledge"},
+        {id:16, en:"Which set is in ascending order?", th:"ชุดใดเรียงน้อยไปมาก?", opts:["10,5,1,8","1,5,8,10","10,8,5,1","5,1,10,8"], ans:1, bloom:"Apply", skill:"Skill"},
+        {id:17, en:"Which set is in descending order?", th:"", opts:["1,5,8,10","10,8,5,1","1,10,5,8","5,1,10,8"], ans:1, bloom:"Apply", skill:"Skill"},
+        {id:18, en:"If A=345, B=435, C=354. Which is the largest?", th:"ตัวไหนใหญ่สุด?", opts:["A","B","C","All equal"], ans:1, bloom:"Analyze", skill:"Critical Thinking"},
+        {id:19, en:"Population of City X is 2,345,678 and City Y is 2,354,678. Which city has more people?", th:"", opts:["X","Y","Same","Cannot tell"], ans:1, bloom:"Analyze", skill:"Real-Life Application"},
+        {id:20, en:"How many digits in one million?", th:"", opts:["5","6","7","8"], ans:2, bloom:"Remember", skill:"Knowledge"},
+        {id:21, en:"Which symbol completes: 9,999 ___ 10,000?", th:"", opts:[">","<","=","≠"], ans:1, bloom:"Apply", skill:"Skill"},
+        {id:22, en:"Three friends scored 87, 92, 78 in math. Highest score?", th:"ใครได้คะแนนสูงสุด?", opts:["87","92","78","Tie"], ans:1, bloom:"Apply", skill:"Collaboration"},
+        {id:23, en:"True or False: 5,000 > 50,000", th:"", opts:["TRUE","FALSE","Sometimes","Cannot tell"], ans:1, bloom:"Evaluate", skill:"Critical Thinking"},
+        {id:24, en:"Which number is between 1,000 and 10,000?", th:"", opts:["999","10,001","5,500","100"], ans:2, bloom:"Apply", skill:"Skill"},
+        {id:25, en:"If A > B and B > C, what is A vs C?", th:"A เทียบกับ C?", opts:["A < C","A = C","A > C","Cannot tell"], ans:2, bloom:"Analyze", skill:"Logical Reasoning"},
+        {id:26, en:"Order: 1,001; 1,010; 1,100; 1,011 ascending", th:"", opts:["1,001;1,010;1,011;1,100","1,100;1,011;1,010;1,001","1,010;1,001;1,011;1,100","1,011;1,001;1,010;1,100"], ans:0, bloom:"Apply", skill:"Skill"},
+        {id:27, en:"Which is closest to 1,000 but greater than it?", th:"", opts:["999","1,001","1,100","1,500"], ans:1, bloom:"Evaluate", skill:"Critical Thinking"},
+        {id:28, en:"Sara writes: 8,4_5 > 8,406. What digit makes this TRUE?", th:"เลขใดทำให้ถูก?", opts:["0","3","5","1"], ans:2, bloom:"Analyze", skill:"Problem Solving"},
+        {id:29, en:"Which place value is most important when comparing numbers?", th:"", opts:["Lowest","Middle","Highest (leftmost)","Doesn't matter"], ans:2, bloom:"Understand", skill:"Knowledge"},
+        {id:30, en:"On a number line 0–100, where would 50 be?", th:"", opts:["Left end","Middle","Right end","Outside"], ans:1, bloom:"Apply", skill:"Visualization"},
+        {id:31, en:"Which group of numbers is in mixed (not ordered) form?", th:"", opts:["1,2,3,4","4,3,2,1","2,4,1,3","10,20,30,40"], ans:2, bloom:"Analyze", skill:"Skill"},
+        {id:32, en:"If you reverse ascending order, you get…", th:"", opts:["Same order","Descending order","Random order","Nothing"], ans:1, bloom:"Understand", skill:"Knowledge"},
+        {id:33, en:"Best tool to visualize order of numbers?", th:"", opts:["Calculator","Number line","Clock","Map"], ans:1, bloom:"Evaluate", skill:"Critical Thinking"},
+        {id:34, en:"A train carries 1,254 people; a bus carries 1,245. Which carries more?", th:"ตัวไหนมีคนมากกว่า?", opts:["Train","Bus","Same","Cannot tell"], ans:0, bloom:"Apply", skill:"Real-Life Application"},
+        {id:35, en:"Compare: 0 ___ −1 (Bonus thinking)", th:"โบนัส", opts:[">","<","=","≠"], ans:0, bloom:"Analyze", skill:"Higher-Order Thinking"},
+        {id:36, en:"Which is the SECOND smallest? 22, 7, 19, 31", th:"", opts:["7","19","22","31"], ans:1, bloom:"Analyze", skill:"Critical Thinking"},
+        {id:37, en:"Which option correctly uses '='?", th:"", opts:["5+3=7","4+2=6","9-3=5","8-1=6"], ans:1, bloom:"Evaluate", skill:"Skill"},
+        {id:38, en:"Design Challenge: Create a real-life situation where ordering numbers is needed. Which fits BEST?", th:"", opts:["Singing a song","Ranking student scores","Cooking rice","Drawing"], ans:1, bloom:"Create", skill:"Creativity / 21st C"},
+        {id:39, en:"Team Challenge: Arrange distances 5km, 0.5km, 50km, 500m. Order ascending.", th:"", opts:["500m, 5km, 50km, 0.5km","0.5km, 500m, 5km, 50km","0.5km(=500m), 5km, 50km, others","500m, 0.5km, 5km, 50km"], ans:3, bloom:"Create", skill:"Collaboration / 21st C"},
+        {id:40, en:"Reflection: What is the MOST important step in comparing numbers?", th:"ขั้นตอนที่สำคัญที่สุด?", opts:["Guessing","Comparing from highest place value","Adding digits","Multiplying"], ans:1, bloom:"Evaluate", skill:"Metacognition / 21st C"}
+    ];
+
+    let timerInterval = null;
+    let timeRemaining = 25 * 60; // 25 minutes
+    let quizActive = false;
+    let quizSubmitted = false;
+
+    const startBtn = document.getElementById('startBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const quizSection = document.getElementById('quizSection');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        quizData.forEach(q => {
+            const div = document.createElement('div');
+            div.className = 'quiz-question';
+            div.id = `q${q.id}`;
+            div.innerHTML = `
+                <span class="q-num">${q.id}</span>
+                <span class="q-text">${q.en}</span>
+                ${q.th ? `<br><span class="q-thai">${q.th}</span>` : ''}
+                <div class="options-row">
+                    ${q.opts.map((opt, idx) => `
+                        <label>
+                            <input type="radio" name="q${q.id}" value="${idx}">
+                            <span>${String.fromCharCode(65+idx)}. ${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        timerDisplay.textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+        if (timeRemaining <= 60) timerDisplay.classList.add('warning');
+        else timerDisplay.classList.remove('warning');
+    }
+
+    function startQuiz() {
+        if (quizActive || quizSubmitted) return;
+        quizActive = true;
+        startBtn.disabled = true;
+        startBtn.textContent = '⏳ In Progress...';
+        quizSection.style.display = 'block';
+        timeRemaining = 25 * 60;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz(true);
+            }
+        }, 1000);
+        renderQuestions();
+        resultsPanel.classList.remove('show');
+    }
+
+    function submitQuiz(autoSubmit = false) {
+        if (!quizActive || quizSubmitted) return;
+        quizSubmitted = true;
+        quizActive = false;
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById('submitBtn').disabled = true;
+
+        let totalCorrect = 0;
+        const detailedResults = [];
+        // Category tracking
+        const catMap = {}; // skill category -> {correct, total}
+        quizData.forEach(q => {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            const isCorrect = selected && parseInt(selected.value) === q.ans;
+            if (isCorrect) totalCorrect++;
+            detailedResults.push({
+                id: q.id,
+                question: q.en,
+                th: q.th,
+                userAnswer: selected ? q.opts[parseInt(selected.value)] : '(no answer)',
+                correctAnswer: q.opts[q.ans],
+                isCorrect,
+                bloom: q.bloom,
+                skill: q.skill
+            });
+            // Categorize
+            const cat = q.skill;
+            if (!catMap[cat]) catMap[cat] = { correct: 0, total: 0 };
+            catMap[cat].total++;
+            if (isCorrect) catMap[cat].correct++;
+
+            // Highlight question
+            const qDiv = document.getElementById(`q${q.id}`);
+            if (qDiv) {
+                qDiv.style.borderLeft = isCorrect ? '4px solid #5A8F6A' : '4px solid #C1554B';
+                qDiv.style.background = isCorrect ? '#F6FAF6' : '#FDF7F6';
+                qDiv.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+            }
+        });
+
+        const percent = Math.round((totalCorrect / 40) * 100);
+        document.getElementById('scoreDisplay').textContent = totalCorrect + ' / 40';
+        document.getElementById('percentDisplay').textContent = percent + '%';
+
+        // Strengths & Weaknesses Analysis
+        const strengthCats = [], weaknessCats = [], improveCats = [];
+        for (let cat in catMap) {
+            const data = catMap[cat];
+            const pct = Math.round((data.correct / data.total) * 100);
+            if (pct >= 80) strengthCats.push({cat, pct, correct:data.correct, total:data.total});
+            else if (pct < 50) weaknessCats.push({cat, pct, correct:data.correct, total:data.total});
+            else improveCats.push({cat, pct, correct:data.correct, total:data.total});
+        }
+        let analysisHTML = '<h4 style="margin-top:12px;">📈 Strengths & Areas for Improvement</h4>';
+        if (strengthCats.length) {
+            analysisHTML += '<p><span class="strength">✅ Strengths (≥80%):</span> ' + strengthCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') + '</p>';
+        }
+        if (weaknessCats.length) {
+            analysisHTML += '<p><span class="weakness">⚠️ Weaknesses (<50%):</span> ' + weaknessCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') + '</p>';
+        }
+        if (improveCats.length) {
+            analysisHTML += '<p><span class="improve">📚 Areas to Improve (50–79%):</span> ' + improveCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') + '</p>';
+        }
+        document.getElementById('strengthWeaknessArea').innerHTML = analysisHTML;
+
+        resultsPanel.classList.add('show');
+        resultsPanel.scrollIntoView({behavior:'smooth'});
+
+        // Store for download
+        window._quizReport = {
+            student: document.getElementById('studentName').value.trim() || 'Student',
+            date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}),
+            time: new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}),
+            totalCorrect,
+            percent,
+            detailedResults,
+            catMap,
+            strengthCats,
+            weaknessCats,
+            improveCats
+        };
+
+        if (autoSubmit) alert('⏰ Time is up! Quiz auto-submitted.');
+    }
+
+    function resetQuiz() {
+        if (timerInterval) clearInterval(timerInterval);
+        quizActive = false; quizSubmitted = false;
+        timeRemaining = 25*60; updateTimerDisplay();
+        timerDisplay.classList.remove('warning');
+        startBtn.disabled = false; startBtn.textContent = '▶ Start Quiz';
+        quizSection.style.display = 'none';
+        document.getElementById('submitBtn').disabled = false;
+        resultsPanel.classList.remove('show');
+        document.getElementById('questionsContainer').innerHTML = '';
+    }
+
+    window.startQuiz = startQuiz;
+    window.submitQuiz = submitQuiz;
+    window.resetQuiz = resetQuiz;
+
+    // ── Word Report Download ──
+    window.downloadReport = function() {
+        if (!window._quizReport) { alert('Please submit the quiz first.'); return; }
+        const r = window._quizReport;
+        let rows = '';
+        r.detailedResults.forEach(d => {
+            const bg = d.isCorrect ? '#F0F7F0' : '#FDF5F0';
+            rows += `<tr style="background:${bg};">
+                <td>${d.id}</td><td>${d.question}${d.th ? '<br><small>'+d.th+'</small>' : ''}</td>
+                <td>${d.userAnswer}</td><td>${d.correctAnswer}</td>
+                <td>${d.isCorrect ? '✅' : '❌'}</td><td>${d.bloom}</td><td>${d.skill}</td>
+            </tr>`;
+        });
+        let strengthsText = r.strengthCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') || 'None';
+        let weaknessesText = r.weaknessCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') || 'None';
+        let improveText = r.improveCats.map(c=>`${c.cat} (${c.correct}/${c.total})`).join(', ') || 'None';
+
+        const doc = `\n<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><title>Quiz Report – Lesson 1.2</title>
+        <style>body{font-family:'Times New Roman',serif;font-size:14px;color:#1B2A4A;padding:20px;}h1{color:#1B2A4A;border-bottom:3px solid #B8973E;}h2{color:#253D5B;}table{border-collapse:collapse;width:100%;margin:12px 0;}th{background:#1B2A4A;color:#fff;padding:7px;border:1px solid #1B2A4A;}td{border:1px solid #ccc;padding:6px;}.box{background:#FFFDF7;border:2px solid #B8973E;padding:12px;margin:10px 0;}</style></head>
+        <body>
+        <h1>📝 Final Quiz Report – Lesson 1.2</h1>
+        <p><strong>Student:</strong> ${r.student} | <strong>Date:</strong> ${r.date} | <strong>Time:</strong> ${r.time}</p>
+        <div class="box"><h2>Overall Score: ${r.totalCorrect}/40 (${r.percent}%)</h2></div>
+        <div class="box">
+            <h3>Strengths & Improvement Analysis</h3>
+            <p><strong>✅ Strengths (≥80%):</strong> ${strengthsText}</p>
+            <p><strong>⚠️ Weaknesses (<50%):</strong> ${weaknessesText}</p>
+            <p><strong>📚 Areas to Improve (50–79%):</strong> ${improveText}</p>
+        </div>
+        <h2>Item-wise Analysis</h2>
+        <table><thead><tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct</th><th>Result</th><th>Bloom</th><th>Skill</th></tr></thead><tbody>${rows}</tbody></table>
+        <p style="text-align:center;margin-top:16px;color:#7A6E5C;"><em>Generated by Mastery Quiz System · MA 1.1 · Grade 5 Bilingual Math</em></p>
+        </body></html>`;
+        const blob = new Blob([doc], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Quiz_Report_${r.student.replace(/\s+/g,'_')}.doc`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
+
+    // Initial render (hidden until start)
+    updateTimerDisplay();
+</script>
+</body>
+</html>
